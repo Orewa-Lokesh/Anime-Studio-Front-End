@@ -1,0 +1,31 @@
+import { createBrowserRouter } from "react-router";
+
+import Login from "@/pages/auth/Login";
+import Signup from "@/pages/auth/Signup";
+import ForgotPassword from "@/pages/auth/ForgotPassword";
+import VerifyEmail from "@/pages/auth/VerifyEmail";
+import Dashboard from "@/pages/dashboard/Dashboard";
+import ProtectedRoute from "@/components/ProtectedRoute";
+import Projects from "@/pages/dashboard/components/Projects";
+import ProjectDetails from "@/pages/dashboard/components/ProjectDetails";
+
+
+export const router = createBrowserRouter([
+    { path: "/", element: <Login /> },
+    { path: "/login", element: <Login /> },
+    { path: "/signup", element: <Signup /> },
+    { path: "/forgot-password", element: <ForgotPassword /> },
+    { path: "/verify-email", element: <VerifyEmail /> },
+
+    {
+        element: <ProtectedRoute />,
+        children: [
+            {
+                path: "/dashboard",
+                element: <Dashboard />,
+            },
+            { path: "/projects", element: <Projects /> },
+            { path: "/projects/:id", element: <ProjectDetails /> },
+        ],
+    },
+]);

@@ -1,0 +1,26 @@
+/* Edit these to restyle the app. Import after the shadcn styles. */
+:root {
+    color-scheme: dark;
+    --radius: 0.75rem;
+
+    --background: #0a080f;
+    --foreground: #ffffff;
+    --card: #0f0c17;
+    --card-foreground: #ffffff;
+    --primary: #8b5cf6;
+    --primary-foreground: #ffffff;
+    --muted-foreground: #7d78a0;
+    --accent: #1a1626;
+    --accent-foreground: #ffffff;
+    --border: rgb(255 255 255 / 0.1);
+    --input: rgb(255 255 255 / 0.1);
+    --ring: #8b5cf6;
+}
+
+/* Extra theme example: <html class="dark" data-theme="ocean"> */
+:root[data-theme="ocean"] {
+    --primary: #0ea5e9;
+    --ring: #0ea5e9;
+    --background: #07111a;
+    --card: #0b1925;
+}
