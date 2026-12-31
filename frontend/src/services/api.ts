@@ -28,14 +28,16 @@ class ApiClient {
             throw new Error("Authentication required. Please log in.");
         }
 
+        const isForm = body instanceof FormData;
+
         const response = await fetch(`${API_BASE_URL}${endpoint}`, {
             method,
             headers: {
-                "Content-Type": "application/json",
+                ...(isForm ? {} : { "Content-Type": "application/json" }),
                 Authorization: `Bearer ${session.access_token}`,
                 ...headers,
             },
-            body: body !== undefined ? JSON.stringify(body) : undefined,
+            body: isForm ? body : body !== undefined ? JSON.stringify(body) : undefined,
         });
 
         // Handle API errors
@@ -85,6 +87,8 @@ class ApiClient {
             method: "DELETE",
         });
     }
+
+
 }
 
 export const apiClient = new ApiClient();

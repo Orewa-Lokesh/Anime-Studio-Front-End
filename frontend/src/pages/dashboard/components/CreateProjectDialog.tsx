@@ -1,15 +1,11 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useCreateProject } from "@/hooks/useCreateProject";
-
-export type NewProject = {
-    title: string; logline: string; synopsis: string;
-    genre: string; format: string; status: string; aspect_ratio: string;
-};
+import type { ProjectCreate } from "@/types/project.types";
 
 const select = "h-11 w-full rounded-xl border bg-background px-3";
 const options = {
@@ -19,41 +15,33 @@ const options = {
 };
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
-    return <div className="space-y-2"><Label className="text-foreground/80">{label}</Label>{children}</div>;
+    return (
+        <Label className="flex flex-col items-stretch gap-2 text-foreground/80">
+            {label}
+            {children}
+        </Label>
+    );
 }
 
-export default function CreateProjectDialog({ open, onOpenChange, onCreate }: {
+export default function CreateProjectDialog({ open, onOpenChange }: {
     open: boolean;
     onOpenChange: (open: boolean) => void;
-    onCreate: (project: NewProject) => Promise<void> | void;
 }) {
-    const [busy, setBusy] = useState(false);
-    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        const form = event.currentTarget;
-        const formData = new FormData(form);
+    const { mutate, isPending, error, reset } = useCreateProject();
 
-        const data: NewProject = {
-            title: String(formData.get("title") ?? ""),
-            logline: String(formData.get("logline") ?? ""),
-            synopsis: String(formData.get("synopsis") ?? ""),
-            genre: String(formData.get("genre") ?? ""),
-            format: String(formData.get("format") ?? ""),
-            status: String(formData.get("status") ?? ""),
-            aspect_ratio: String(formData.get("aspect_ratio") ?? ""),
-        };
-        setBusy(true);
-        try {
-            await onCreate(data);
-            form.reset();
-            onOpenChange(false);
-        } finally {
-            setBusy(false);
-        }
+    function handleOpenChange(next: boolean) {
+        if (!next) reset();
+        onOpenChange(next);
+    }
+
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(event.currentTarget) as any) as unknown as ProjectCreate;
+        mutate(data, { onSuccess: () => handleOpenChange(false) });
     }
 
     return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
+        <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogContent className="max-h-[90dvh] gap-0 overflow-hidden p-0 sm:max-w-2xl">
                 <form onSubmit={handleSubmit} className="flex max-h-[90dvh] flex-col">
                     <DialogHeader className="border-b p-6">
@@ -88,10 +76,12 @@ export default function CreateProjectDialog({ open, onOpenChange, onCreate }: {
                         </div>
                     </div>
 
+                    {error && <p role="alert" className="px-6 pb-3 text-destructive">{error.message}</p>}
+
                     <DialogFooter className="border-t p-4">
-                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-                        <Button type="submit" disabled={busy} className="bg-primary text-primary-foreground hover:bg-primary/90">
-                            {busy ? "Creating..." : "Create project"}
+                        <Button type="button" variant="outline" onClick={() => handleOpenChange(false)}>Cancel</Button>
+                        <Button type="submit" disabled={isPending}>
+                            {isPending ? "Creating..." : "Create project"}
                         </Button>
                     </DialogFooter>
                 </form>

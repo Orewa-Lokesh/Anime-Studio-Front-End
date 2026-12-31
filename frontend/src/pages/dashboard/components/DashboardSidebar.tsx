@@ -1,3 +1,4 @@
+
 import { Clapperboard, LogOut } from "lucide-react";
 import { useNavigate } from "react-router";
 
@@ -9,6 +10,7 @@ const gradient = "bg-gradient-to-r from-primary to-pink-500";
 export default function DashboardSidebar() {
     const { logout } = useAuth();
     const navigate = useNavigate();
+
     async function handleLogout() {
         try {
             await logout();
@@ -17,12 +19,15 @@ export default function DashboardSidebar() {
             console.error("Logout failed:", error);
         }
     }
+
     return (
         <aside className="hidden w-[17.5rem] shrink-0 flex-col border-r bg-sidebar lg:flex">
 
             {/* Branding */}
             <div className="flex h-20 items-center gap-3 border-b px-5">
-                <span className={`grid size-12 place-items-center rounded-xl text-white ${gradient}`}>
+                <span
+                    className={`grid size-12 place-items-center rounded-xl text-white ${gradient}`}
+                >
                     <Clapperboard className="size-5" />
                 </span>
 
@@ -48,7 +53,9 @@ export default function DashboardSidebar() {
                     </div>
 
                     <div className="my-3 h-2 rounded-full bg-muted">
-                        <div className={`h-full w-[61%] rounded-full ${gradient}`} />
+                        <div
+                            className={`h-full w-[61%] rounded-full ${gradient}`}
+                        />
                     </div>
 
                     <p className="font-mono text-sm text-muted-foreground">
@@ -57,8 +64,9 @@ export default function DashboardSidebar() {
                 </div>
 
                 <button
+                    type="button"
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-3 px-4 py-2 text-muted-foreground hover:text-foreground"
+                    className="flex w-full items-center gap-3 rounded-lg px-4 py-2 text-muted-foreground transition hover:bg-accent hover:text-foreground"
                 >
                     <LogOut className="size-5" />
                     Sign out

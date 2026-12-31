@@ -4,11 +4,17 @@ import Login from "@/pages/auth/Login";
 import Signup from "@/pages/auth/Signup";
 import ForgotPassword from "@/pages/auth/ForgotPassword";
 import VerifyEmail from "@/pages/auth/VerifyEmail";
+
 import Dashboard from "@/pages/dashboard/Dashboard";
-import ProtectedRoute from "@/components/ProtectedRoute";
 import Projects from "@/pages/dashboard/components/Projects";
 import ProjectDetails from "@/pages/dashboard/components/ProjectDetails";
 
+import ProtectedRoute from "@/components/ProtectedRoute";
+
+import Story from "@/pages/dashboard/components/Story";
+import Characters from "@/pages/dashboard/components/Characters";
+import Scenes from "@/pages/dashboard/components/Scenes";
+import StudioLayout from "@/pages/dashboard/StudioLayout";
 
 export const router = createBrowserRouter([
     { path: "/", element: <Login /> },
@@ -20,12 +26,23 @@ export const router = createBrowserRouter([
     {
         element: <ProtectedRoute />,
         children: [
-            {
-                path: "/dashboard",
-                element: <Dashboard />,
-            },
+            { path: "/dashboard", element: <Dashboard /> },
             { path: "/projects", element: <Projects /> },
-            { path: "/projects/:id", element: <ProjectDetails /> },
+
+            {
+                path: "/projects/:id",
+                children: [
+                    { index: true, element: <ProjectDetails /> },
+                    {
+                        element: <StudioLayout />,
+                        children: [
+                            { path: "story", element: <Story /> },
+                            { path: "characters", element: <Characters /> },
+                            { path: "scenes", element: <Scenes /> },
+                        ],
+                    },
+                ],
+            }
         ],
     },
 ]);
