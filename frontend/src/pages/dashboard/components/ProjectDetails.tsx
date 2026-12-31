@@ -2,6 +2,7 @@ import {
     ArrowLeft,
     BookOpen,
     Clapperboard,
+    ListOrdered,
     Users,
 } from "lucide-react";
 
@@ -35,18 +36,25 @@ export default function ProjectDetails() {
 
     const studioSections = [
         {
+            to: `/projects/${id}/story`,
+            label: "Story Studio",
+            description: "Develop and refine your story.",
+            count: "",
+            icon: BookOpen,
+        },
+        {
+            to: `/projects/${id}/chapters`,
+            label: "Chapters",
+            description: "Split your story into chapters.",
+            count: project?.chapters_count ?? 0,
+            icon: ListOrdered,
+        },
+        {
             to: `/projects/${id}/characters`,
             label: "Characters",
             description: "Create and manage your characters.",
             count: project?.characters_count ?? 0,
             icon: Users,
-        },
-        {
-            to: `/projects/${id}/story`,
-            label: "Story Studio",
-            description: "Develop and refine your story.",
-            count: project?.chapters_count ?? 0,
-            icon: BookOpen,
         },
         {
             to: `/projects/${id}/scenes`,

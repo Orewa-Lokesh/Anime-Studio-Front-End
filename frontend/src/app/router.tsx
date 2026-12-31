@@ -15,6 +15,7 @@ import Story from "@/pages/dashboard/components/Story";
 import Characters from "@/pages/dashboard/components/Characters";
 import Scenes from "@/pages/dashboard/components/Scenes";
 import StudioLayout from "@/pages/dashboard/StudioLayout";
+import Chapters from "@/pages/dashboard/components/Chapters";
 
 export const router = createBrowserRouter([
     { path: "/", element: <Login /> },
@@ -33,16 +34,17 @@ export const router = createBrowserRouter([
                 path: "/projects/:id",
                 children: [
                     { index: true, element: <ProjectDetails /> },
+                    { path: "story", element: <Story /> },
+                    { path: "chapters", element: <Chapters /> },
+                    { path: "characters", element: <Characters /> },
                     {
                         element: <StudioLayout />,
                         children: [
-                            { path: "story", element: <Story /> },
-                            { path: "characters", element: <Characters /> },
                             { path: "scenes", element: <Scenes /> },
                         ],
                     },
                 ],
-            }
+            },
         ],
     },
 ]);

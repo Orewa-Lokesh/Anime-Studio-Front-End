@@ -4,6 +4,7 @@ import {
     FolderKanban,
     Images,
     LayoutDashboard,
+    ListOrdered,
     MessageSquare,
     Settings,
     Users,
@@ -32,6 +33,11 @@ export default function DashboardNav() {
                     to: `/projects/${id}/story`,
                     label: "Story Studio",
                     icon: BookOpen,
+                },
+                {
+                    to: `/projects/${id}/chapters`,
+                    label: "Chapters",
+                    icon: ListOrdered,
                 },
                 {
                     to: `/projects/${id}/characters`,
